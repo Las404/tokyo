@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도쿄 헌터 시뮬레이터</title>
+<meta name="description" content="현대 일본. 눈에 잘 보이지 않는 작은 틈으로 카르마가 넘어온다. 도쿄 헌터 시뮬레이터의 세계관과 인물 소개.">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2307070b'/%3E%3Cpath d='M26 4l-5 11 5 6-7 9 4 5-3 9 9-12-4-5 6-9-5-5z' fill='%23ff4655'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Oswald:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- CSS·JS 를 고칠 때마다 ?v= 숫자를 올린다 -->
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body class="is-intro">
+
+<div class="stage" id="stage" aria-hidden="true"></div>
+<canvas class="rain" id="rain" aria-hidden="true"></canvas>
+
+<header class="hud" id="hud"></header>
+<main id="app"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="intro" id="intro">
+  <div class="intro__slides" id="slides" aria-hidden="true"></div>
+  <div class="intro__shade" aria-hidden="true"></div>
+  <p class="intro__text" id="introText" aria-live="polite"></p>
+  <div class="intro__end" id="introEnd" hidden></div>
+  <button class="intro__skip" id="introSkip" type="button"></button>
+  <i class="intro__bar" id="introBar" aria-hidden="true"></i>
+</div>
+
+<script src="js/data.js?v=12"></script>
+<script src="js/main.js?v=12"></script>
+</body>
+</html>
