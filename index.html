@@ -6,13 +6,27 @@
 <title>도쿄 헌터 시뮬레이터</title>
 <meta name="description" content="현대 일본. 눈에 잘 보이지 않는 작은 틈으로 카르마가 넘어온다. 도쿄 헌터 시뮬레이터의 세계관과 인물 소개.">
 <meta name="theme-color" content="#07070b">
+<script>
+/* 언어 고르기: 주소의 ?lang= → 전에 고른 언어 → 브라우저 언어 → 영어 */
+(function () {
+  var ok = ['ko', 'en', 'ja', 'zh'], q = (location.search.match(/[?&]lang=(\w+)/) || [])[1], s = null, d = document;
+  try { s = JSON.parse(localStorage.getItem('th.lang')); } catch (e) {}
+  var l = [q, s, (navigator.language || '').slice(0, 2).toLowerCase()].filter(function (x) { return ok.indexOf(x) > -1; })[0] || 'en';
+  if (q === l) try { localStorage.setItem('th.lang', JSON.stringify(l)); } catch (e) {}
+  window.TH_LANG = l; d.documentElement.lang = l === 'zh' ? 'zh-Hant' : l;
+  var m = { en: ['Tokyo Hunter Simulator', 'Japan, today. Karma cross over through small rifts that hardly anyone notices. The world and characters of Tokyo Hunter Simulator.'], ja: ['東京ハンター シミュレーター', '現代の日本。目に留まらない小さな隙間から、カルマがやって来る。東京ハンター シミュレーターの世界観と人物紹介。'], zh: ['東京獵人 模擬器', '現代日本。卡爾瑪從難以察覺的微小縫隙中來到這裡。東京獵人模擬器的世界觀與人物介紹。'] }[l];
+  if (m) { d.title = m[0]; d.querySelector('meta[name=description]').content = m[1]; }
+  var f = { ja: 'Noto+Sans+JP:wght@400..700', zh: 'Noto+Sans+TC:wght@400..700&family=Noto+Serif+TC:wght@700;900' }[l];
+  if (f) { var k = d.createElement('link'); k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?family=' + f + '&display=swap'; d.head.appendChild(k); }
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%2307070b'/%3E%3Cpath d='M26 4l-5 11 5 6-7 9 4 5-3 9 9-12-4-5 6-9-5-5z' fill='%23ff4655'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Oswald:wght@400;500;600&family=Shippori+Mincho+B1:wght@800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- CSS·JS 를 고칠 때마다 ?v= 숫자를 올린다 -->
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="is-intro">
 
@@ -34,7 +48,8 @@
   <i class="intro__bar" id="introBar" aria-hidden="true"></i>
 </div>
 
-<script src="js/data.js?v=12"></script>
-<script src="js/main.js?v=12"></script>
+<script>
+['data', TH_LANG === 'ko' ? '' : 'lang/' + TH_LANG, 'main'].forEach(function (n) { if (!n) return; var s = document.createElement('script'); s.async = false; s.src = 'js/' + n + '.js?v=13'; document.body.appendChild(s); });
+</script>
 </body>
 </html>

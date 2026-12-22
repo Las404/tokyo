@@ -2,7 +2,7 @@
    화면에 나오는 글은 전부 여기에 있다. 다른 언어는 같은 모양의 js/lang/*.js 가 덮어쓴다. */
 window.TH = {
   ui: {
-    title: '도쿄 헌터 시뮬레이터',
+    title: '도쿄 헌터 시뮬레이터', q: ['“', '”'], dot: '. ', sep: ', ', lang: '언어',
     nav: { world: '세계관', factions: '세력', characters: '인물', forms: '완전체', city: '도시', relations: '관계도', entry: '입장 기록', secret: '기밀' },
     skip: '건너뛰기', enter: '도쿄로 들어가기', replay: '인트로 다시 보기', menu: '메뉴', close: '닫기', prev: '이전', next: '다음', more: '더 보기',
     gate: '찾은 틈', gateFound: '틈을 찾았다. {n} / {t}', gateAll: '숨은 틈을 모두 찾았다. 인물 화면에서 전원의 본모습을 볼 수 있다.',
@@ -257,4 +257,19 @@ window.TH = {
       ]
     }
   }
+};
+
+/* 다른 언어 파일이 부르는 함수. 같은 자리의 글만 바꾸고, null 이나 빠진 자리는 원문을 그대로 둔다 */
+window.TH_SET = o => {
+  const D = window.TH;
+  const mix = (a, b) => { for (const k in b) { const v = b[k]; if (v === null || v === undefined) continue; if (typeof v === 'object' && a[k] && typeof a[k] === 'object') mix(a[k], v); else a[k] = v; } };
+  const put = (row, vals, at) => vals.forEach((v, i) => { if (v !== null && v !== undefined) row[at[i]] = v; });
+  const { intro, facRel, forms, chars, rels, places, ...rest } = o;
+  mix(D, rest);
+  intro.forEach((t, i) => { D.intro[i].t = t; });
+  facRel.forEach((v, i) => put(D.facRel[i], v, [2, 3]));
+  D.forms.forEach(x => put(x, forms[x[0]], [2, 3]));
+  D.places.forEach(x => put(x, places[x[0]], [1, 2, 4]));
+  D.chars.forEach(x => put(x, chars[x[0]], [1, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 8]));
+  rels.forEach((v, i) => put(D.rels[i], v, [4, 5]));
 };
